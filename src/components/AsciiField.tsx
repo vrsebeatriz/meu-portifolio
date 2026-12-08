@@ -135,11 +135,31 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
       lightGoal[1] = 1;
       lightGoal[2] = 1;
     };
-    const onDown = (e: PointerEvent) => {
+    const burst = (e: PointerEvent) => {
       if ((e.target as HTMLElement).closest("a,button") || !motionRef.current) return;
       const p = field.toCell(e.clientX, e.clientY);
       field.heat.ripple(p.x, p.y);
       spin += 5;
+    };
+    // No toque, o dedo que encosta para rolar a página não pode girar o toro:
+    // só conta um toque curto, sem arrastar (ao rolar, o navegador cancela
+    // o gesto e o pointerup nem chega).
+    let touch: { x: number; y: number; t: number } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        touch = { x: e.clientX, y: e.clientY, t: performance.now() };
+        return;
+      }
+      burst(e);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType !== "touch" || !touch) return;
+      const tap = Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < 10 && performance.now() - touch.t < 350;
+      touch = null;
+      if (tap) burst(e);
+    };
+    const onCancel = () => {
+      touch = null;
     };
     const onPulse = () => {
       if (!visible || !motionRef.current) return;
@@ -162,6 +182,8 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
     host.addEventListener("pointermove", onMove);
     host.addEventListener("pointerleave", onLeave);
     host.addEventListener("pointerdown", onDown);
+    host.addEventListener("pointerup", onUp);
+    host.addEventListener("pointercancel", onCancel);
     window.addEventListener(ASCII_PULSE_EVENT, onPulse);
 
     return () => {
@@ -171,6 +193,8 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerleave", onLeave);
       host.removeEventListener("pointerdown", onDown);
+      host.removeEventListener("pointerup", onUp);
+      host.removeEventListener("pointercancel", onCancel);
       window.removeEventListener(ASCII_PULSE_EVENT, onPulse);
       fieldRef.current = null;
     };

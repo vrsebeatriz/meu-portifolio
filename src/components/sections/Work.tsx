@@ -19,7 +19,7 @@ import Scramble from "../Scramble";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Links({ p }: { p: Project }) {
-  const { t } = usePrefs();
+  const { t, lang } = usePrefs();
   const href = p.link ?? p.github!;
   return (
     <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
@@ -44,7 +44,7 @@ function Links({ p }: { p: Project }) {
       )}
       {p.paper && (
         <a
-          href={p.paper}
+          href={p.paper[lang]}
           target="_blank"
           rel="noopener noreferrer"
           className="label link-line"
