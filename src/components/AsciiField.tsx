@@ -26,18 +26,22 @@ type Props = {
   /** Posição do toro (fração da área) e tamanho (fração da altura). */
   center?: [number, number];
   size?: number;
+  /** Tela estreita: fração da altura onde o título termina; o toro começa logo abaixo. */
+  below?: number;
 };
 
 /**
  * Campo de caracteres que cobre o elemento pai (que precisa ser `relative`).
  * O cursor revela o código escondido; o clique solta uma onda.
  */
-export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noise", center = [0.5, 0.5], size = 0.4 }: Props) {
+export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noise", center = [0.5, 0.5], size = 0.4, below }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fieldRef = useRef<Field | null>(null);
   const { theme, motion } = usePrefs();
   const motionRef = useRef(motion);
   motionRef.current = motion;
+  const belowRef = useRef(below);
+  belowRef.current = below;
   const startRef = useRef<() => void>(() => {});
   const drawRef = useRef<() => void>(() => {});
 
@@ -73,10 +77,20 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
       const narrow = cols * 1.0 < rows * field.cellAspect * 1.1;
       // Em tela estreita (celular) o título fica no alto: o toro ocupa o vão
       // entre ele e o rodapé.
-      const c: [number, number] = narrow ? [0.5, 0.62] : center;
-      torusCenter = c;
       const fit = (0.46 * cols) / (rows * field.cellAspect);
-      field.setShape(torus.render(cols, rows, field.cellAspect, A, B, light, c, Math.min(size, narrow ? fit * 0.86 : fit)));
+      let r = Math.min(size, narrow ? fit * 0.86 : fit);
+      let c: [number, number] = center;
+      if (narrow) {
+        c = [0.5, 0.62];
+        const b = belowRef.current;
+        if (b !== undefined) {
+          // Cabe entre o fim do título e o rodapé (~88% da altura), colado no título.
+          r = Math.min(r, (0.88 - b) / 2.1);
+          c = [0.5, b + 0.01 + r * 1.05];
+        }
+      }
+      torusCenter = c;
+      field.setShape(torus.render(cols, rows, field.cellAspect, A, B, light, c, r));
     };
 
     let raf = 0;
@@ -216,6 +230,10 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
     if (motion) startRef.current();
     else drawRef.current();
   }, [motion]);
+
+  useEffect(() => {
+    drawRef.current();
+  }, [below]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AsciiField from "../AsciiField";
 import Scramble from "../Scramble";
 import { usePrefs } from "../Preferences";
@@ -9,6 +9,27 @@ import { usePrefs } from "../Preferences";
 export default function Hero() {
   const { t } = usePrefs();
   const [touch, setTouch] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const mobileTitleRef = useRef<HTMLHeadingElement>(null);
+  // Onde o título do celular termina (fração da altura): o toro começa ali.
+  const [below, setBelow] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const title = mobileTitleRef.current;
+    if (!section || !title) return;
+    const measure = () => {
+      const s = section.getBoundingClientRect();
+      const t = title.getBoundingClientRect();
+      setBelow(t.height && s.height ? (t.bottom - s.top) / s.height : undefined);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(section);
+    ro.observe(title);
+    document.fonts?.ready.then(measure);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     setTouch(window.matchMedia("(hover: none)").matches);
@@ -17,12 +38,12 @@ export default function Hero() {
   const [first, second] = t.hero.lines;
 
   return (
-    <section id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
-      <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} />
+    <section ref={sectionRef} id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
+      <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} below={below} />
 
       {/* Celular: título grande no alto, uma palavra por linha; o toro
           ocupa a metade de baixo (ver AsciiField). */}
-      <h1 className="display relative z-10 flex flex-col px-5 pt-28 text-[13.2vw] md:hidden">
+      <h1 ref={mobileTitleRef} className="display relative z-10 flex flex-col px-5 pt-28 text-[13.2vw] md:hidden">
         <span className="rise block" style={{ animationDelay: "0.1s" }}>
           <Scramble text={first} delay={150} duration={1100} />
         </span>
