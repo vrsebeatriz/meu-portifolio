@@ -101,7 +101,7 @@ export const experience: TimelineItem[] = [
     },
   },
   {
-    period: { pt: "set 2025 — hoje", en: "Sep 2025 — now" },
+    period: { pt: "set 2025 — dez 2026", en: "Sep 2025 — Dec 2026" },
     title: { pt: "Pesquisadora de Iniciação Científica (PIBIC)", en: "Undergraduate Research Fellow (PIBIC)" },
     org: "UERN",
     note: {
@@ -167,7 +167,7 @@ export const dict = {
       "Escrevo software pensando em quem vai usá-lo e em quem pode tentar quebrá-lo. Full stack, com foco em segurança e inteligência artificial.",
     research: {
       label: "Pesquisa em destaque",
-      kicker: "PIBIC · UERN · set 2025 — hoje",
+      kicker: "PIBIC · UERN · set 2025 — dez 2026",
       lines: ["IA no apoio", "ao diagnóstico", "do autismo"],
       intro:
         "Projeto de iniciação científica que investiga como modelos de linguagem podem apoiar o diagnóstico do Transtorno do Espectro Autista (TEA) em crianças, a partir de dados clínicos e de uma ontologia das características do transtorno.",
@@ -175,7 +175,7 @@ export const dict = {
         { title: "Dados", text: "Análise exploratória, em Python e pandas, de uma base com 116 crianças com TEA." },
         { title: "Ontologia", text: "Construção de uma ontologia que organiza as características do transtorno." },
         { title: "Modelos", text: "Avaliação de LLMs locais (Llama 3 e Mistral, via Ollama) na predição do nível de suporte, comparando acurácia e matrizes de confusão." },
-        { title: "Chatbot", text: "Desenvolvimento de um chatbot de apoio ao diagnóstico (em andamento)." },
+        { title: "Chatbot", text: "Desenvolvimento de um chatbot de apoio ao diagnóstico." },
       ],
       stat: "crianças na base analisada",
       statNote: "Cada caractere representa uma criança.",
@@ -231,7 +231,7 @@ export const dict = {
       "I write software with two people in mind: whoever will use it, and whoever might try to break it. Full stack, with a focus on security and artificial intelligence.",
     research: {
       label: "Featured research",
-      kicker: "PIBIC · UERN · Sep 2025 — now",
+      kicker: "PIBIC · UERN · Sep 2025 — Dec 2026",
       lines: ["AI to support", "autism", "diagnosis"],
       intro:
         "Undergraduate research project investigating how language models can support the diagnosis of Autism Spectrum Disorder (ASD) in children, based on clinical data and an ontology of the disorder's characteristics.",
@@ -239,7 +239,7 @@ export const dict = {
         { title: "Data", text: "Exploratory analysis, in Python and pandas, of a dataset of 116 children with ASD." },
         { title: "Ontology", text: "Building an ontology that organizes the characteristics of the disorder." },
         { title: "Models", text: "Evaluating local LLMs (Llama 3 and Mistral, via Ollama) at predicting support level, comparing accuracy and confusion matrices." },
-        { title: "Chatbot", text: "Building a diagnosis-support chatbot (in progress)." },
+        { title: "Chatbot", text: "Development of a diagnosis-support chatbot." },
       ],
       stat: "children in the analyzed dataset",
       statNote: "Each character stands for one child.",
