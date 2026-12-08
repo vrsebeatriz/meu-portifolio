@@ -119,10 +119,10 @@ export const experience: TimelineItem[] = [
     },
   },
   {
-    period: { pt: "2023 — dez 2026", en: "2023 — Dec 2026" },
+    period: { pt: "2023 — 2026", en: "2023 — 2026" },
     title: { pt: "Bacharelado em Ciência da Computação", en: "B.Sc. in Computer Science" },
     org: "UERN",
-    note: { pt: "Conclusão prevista para dezembro de 2026. Participação no CSBC.", en: "Expected December 2026. Attended CSBC." },
+    note: { pt: "Graduação concluída. Participação no CSBC.", en: "Completed. Attended CSBC." },
   },
   {
     period: { pt: "jun 2026", en: "Jun 2026" },
@@ -193,7 +193,7 @@ export const dict = {
       hi: "Oi, eu sou",
       name: "Ana Beatriz",
       body: [
-        "Sou desenvolvedora full stack e concluo o bacharelado em Ciência da Computação pela UERN em dezembro de 2026. Trabalho principalmente com React, TypeScript, Node.js, Python e PostgreSQL.",
+        "Sou desenvolvedora full stack, bacharela em Ciência da Computação pela UERN. Trabalho principalmente com React, TypeScript, Node.js, Python e PostgreSQL.",
         "Na EBIA Hub, sou desenvolvedora full stack e trabalho com back-end, modelagem de dados e controle de acesso com Row Level Security. Em paralelo, pesquiso IA aplicada ao diagnóstico do autismo (PIBIC) e mantenho o CypherGuard AI, ferramenta open source de análise de segurança.",
       ],
       side: "Uso IA para ganhar velocidade, com revisão criteriosa: código que vai para produção precisa ser compreendido por quem o assina.",
@@ -257,7 +257,7 @@ export const dict = {
       hi: "Hi, I'm",
       name: "Ana Beatriz",
       body: [
-        "I'm a full stack developer completing a B.Sc. in Computer Science at UERN in December 2026. I work mainly with React, TypeScript, Node.js, Python and PostgreSQL.",
+        "I'm a full stack developer with a B.Sc. in Computer Science from UERN. I work mainly with React, TypeScript, Node.js, Python and PostgreSQL.",
         "At EBIA Hub, I'm a full stack developer working across the back end, data modeling and access control with Row Level Security. In parallel, I research AI for autism diagnosis (PIBIC) and maintain CypherGuard AI, an open source security analysis tool.",
       ],
       side: "I use AI to move faster, with careful review: code that ships should be understood by whoever signs off on it.",

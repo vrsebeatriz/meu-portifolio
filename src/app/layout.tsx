@@ -9,7 +9,7 @@ const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans" });
 export const metadata: Metadata = {
   title: "Ana Beatriz — Engenheira de software",
   description:
-    "Portfólio de Ana Beatriz Araújo Silva: engenheira de software em formação (Ciência da Computação, UERN), com foco em full-stack, IA e segurança.",
+    "Portfólio de Ana Beatriz Araújo Silva: desenvolvedora full stack, bacharela em Ciência da Computação pela UERN, com foco em segurança de aplicações e IA.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

@@ -112,33 +112,53 @@ body {
 .cursor[data-down="true"] .cursor-block {
   transform: scale(0.7);
 }
+.cursor[data-mode="link"] .cursor-block {
+  transform: scale(0);
+  opacity: 0;
+}
+/* Colchetes que envolvem o link: posição e largura vêm do Cursor.tsx. */
+.cursor-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-weight: 300;
+  line-height: 1;
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    transform 0.25s cubic-bezier(0.3, 0.6, 0.2, 1),
+    width 0.25s cubic-bezier(0.3, 0.6, 0.2, 1),
+    font-size 0.25s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+.cursor-frame[data-active="true"] {
+  opacity: 1;
+}
 .cursor-bracket {
   position: absolute;
   top: 0;
-  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
-  font-size: 26px;
-  line-height: 1;
-  opacity: 0;
-  transform: translate(-50%, -55%);
-  transition: transform 0.22s cubic-bezier(0.3, 0.6, 0.2, 1), opacity 0.15s;
+  transform: translateY(-52%);
+  transition: transform 0.2s cubic-bezier(0.3, 0.6, 0.2, 1);
 }
-.cursor[data-mode="link"] .cursor-block {
-  transform: scale(0.35);
+.cursor-bracket-l {
+  left: 0;
+  transform: translate(-100%, -52%);
 }
-.cursor[data-mode="link"] .cursor-bracket {
-  opacity: 1;
+.cursor-bracket-r {
+  right: 0;
+  transform: translate(100%, -52%);
 }
-.cursor[data-mode="link"] .cursor-bracket-l {
-  transform: translate(calc(-50% - 16px), -55%);
+/* Clique: os colchetes apertam um pouco. */
+.cursor-frame[data-down="true"] .cursor-bracket-l {
+  transform: translate(-40%, -52%);
 }
-.cursor[data-mode="link"] .cursor-bracket-r {
-  transform: translate(calc(-50% + 16px), -55%);
-}
-.cursor[data-mode="link"][data-down="true"] .cursor-bracket-l {
-  transform: translate(calc(-50% - 10px), -55%);
-}
-.cursor[data-mode="link"][data-down="true"] .cursor-bracket-r {
-  transform: translate(calc(-50% + 10px), -55%);
+.cursor-frame[data-down="true"] .cursor-bracket-r {
+  transform: translate(40%, -52%);
 }
 @keyframes cursor-blink {
   50% {
