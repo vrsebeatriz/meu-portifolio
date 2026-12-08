@@ -20,7 +20,25 @@ export default function Hero() {
     <section id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
       <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} />
 
-      <h1 className="display relative z-10 flex flex-1 flex-col justify-center px-5 pt-16 text-[clamp(2.4rem,11.5vw,13rem)] md:px-14">
+      {/* Celular: título grande no alto, uma palavra por linha; o toro
+          ocupa a metade de baixo (ver AsciiField). */}
+      <h1 className="display relative z-10 flex flex-col px-5 pt-28 text-[13.2vw] md:hidden">
+        <span className="rise block" style={{ animationDelay: "0.1s" }}>
+          <Scramble text={first} delay={150} duration={1100} />
+        </span>
+        {second.split(" ").map((word, i, all) => (
+          <span
+            key={word + i}
+            className={`rise block ${i === all.length - 1 ? "self-end" : "pl-[18%]"}`}
+            style={{ animationDelay: `${0.2 + i * 0.1}s` }}
+          >
+            <Scramble text={word} delay={300 + i * 120} duration={1000} />
+          </span>
+        ))}
+      </h1>
+      <div className="flex-1 md:hidden" aria-hidden="true" />
+
+      <h1 className="display relative z-10 hidden flex-1 flex-col justify-center px-14 pt-16 text-[clamp(2.4rem,11.5vw,13rem)] md:flex">
         <span className="rise block" style={{ animationDelay: "0.1s" }}>
           <Scramble text={first} delay={150} duration={1100} />
         </span>

@@ -88,7 +88,7 @@ export default function Research() {
         <span className="text-ink-soft md:ml-6">{r.kicker}</span>
       </p>
 
-      <h2 className="display text-[clamp(1.9rem,8.5vw,9rem)] max-md:leading-[0.98]">
+      <h2 className="display text-[9.8vw] max-md:leading-[0.98] md:text-[clamp(2.8rem,8.5vw,9rem)]">
         {r.lines.map((line, i) => (
           <Reveal key={line} delay={i * 0.08}>
             <span className={`block ${i === 1 ? "md:pl-[16%]" : i === 2 ? "text-right" : ""}`}>
