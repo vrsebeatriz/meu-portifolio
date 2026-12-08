@@ -92,12 +92,27 @@ export default function Cursor() {
       el.dataset.visible = "false";
       setTarget(null);
     };
-    const onScroll = () => wrap();
+    // O que está sob o mouse muda sem ele se mexer (rolagem, menu abrindo,
+    // elemento removido): pergunta de novo ao documento.
+    const recheck = () => {
+      if (el.dataset.visible !== "true") return;
+      const under = document.elementFromPoint(x, y);
+      setTarget(under?.closest(INTERACTIVE) ?? null);
+      wrap();
+    };
+    const onScroll = () => recheck();
+    // Depois do clique, confere de novo (logo e após animações como a do menu).
+    let afterClick: number[] = [];
+    const onClick = () => {
+      afterClick.forEach((id) => window.clearTimeout(id));
+      afterClick = [80, 450].map((ms) => window.setTimeout(recheck, ms));
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("click", onClick);
     document.documentElement.addEventListener("pointerleave", onLeave);
 
     return () => {
@@ -108,6 +123,8 @@ export default function Cursor() {
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("click", onClick);
+      afterClick.forEach((id) => window.clearTimeout(id));
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);

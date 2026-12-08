@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { experience, links, skills } from "@/content/content";
 import { usePrefs } from "../Preferences";
+import Scramble from "../Scramble";
 import { Reveal } from "../Reveal";
 
 export default function About() {
@@ -17,10 +18,14 @@ export default function About() {
 
       <h2 className="display text-[clamp(3.2rem,11vw,11.5rem)]">
         <Reveal>
-          <span className="block">{t.about.hi}</span>
+          <span className="block">
+            <Scramble text={t.about.hi} intro={false} />
+          </span>
         </Reveal>
         <Reveal delay={0.1}>
-          <span className="block text-right">{t.about.name}</span>
+          <span className="block text-right">
+            <Scramble text={t.about.name} intro={false} />
+          </span>
         </Reveal>
       </h2>
 

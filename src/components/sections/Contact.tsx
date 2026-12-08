@@ -5,6 +5,7 @@ import { useState } from "react";
 import { links } from "@/content/content";
 import AsciiField, { ASCII_PULSE_EVENT } from "../AsciiField";
 import { usePrefs } from "../Preferences";
+import Scramble from "../Scramble";
 
 export default function Contact() {
   const { t, motion } = usePrefs();
@@ -74,8 +75,12 @@ export default function Contact() {
       </div>
 
       <h2 className="display relative z-10 flex flex-1 flex-col justify-center py-10 text-[clamp(3.4rem,13vw,13.5rem)]">
-        <span className="block">{t.contact.lines[0]}</span>
-        <span className="block self-end">{t.contact.lines[1]}</span>
+        <span className="block">
+          <Scramble text={t.contact.lines[0]} intro={false} />
+        </span>
+        <span className="block self-end">
+          <Scramble text={t.contact.lines[1]} intro={false} />
+        </span>
       </h2>
 
       <dl className="relative z-10 ml-auto w-full max-w-xl border-t border-ink/25">

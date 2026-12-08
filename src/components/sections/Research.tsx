@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "../Preferences";
+import Scramble from "../Scramble";
 import { Reveal } from "../Reveal";
 
 const TOTAL = 116;
@@ -90,7 +91,9 @@ export default function Research() {
       <h2 className="display text-[clamp(2.8rem,8.5vw,9rem)]">
         {r.lines.map((line, i) => (
           <Reveal key={line} delay={i * 0.08}>
-            <span className={`block ${i === 1 ? "md:pl-[16%]" : i === 2 ? "text-right" : ""}`}>{line}</span>
+            <span className={`block ${i === 1 ? "md:pl-[16%]" : i === 2 ? "text-right" : ""}`}>
+              <Scramble text={line} intro={false} />
+            </span>
           </Reveal>
         ))}
       </h2>

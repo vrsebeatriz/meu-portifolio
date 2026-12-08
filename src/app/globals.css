@@ -20,6 +20,8 @@
 }
 
 html {
+  /* O framer-motion mede a rolagem em relação ao <html>. */
+  position: relative;
   scroll-padding-top: 5rem;
 }
 
@@ -112,9 +114,13 @@ body {
 .cursor[data-down="true"] .cursor-block {
   transform: scale(0.7);
 }
+/* Sobre links o bloco vira um quadradinho: os colchetes marcam o alvo,
+   e o quadradinho continua mostrando onde está o mouse. */
 .cursor[data-mode="link"] .cursor-block {
-  transform: scale(0);
-  opacity: 0;
+  transform: scale(0.6, 0.34);
+}
+.cursor[data-mode="link"][data-down="true"] .cursor-block {
+  transform: scale(0.45, 0.25);
 }
 /* Colchetes que envolvem o link: posição e largura vêm do Cursor.tsx. */
 .cursor-frame {

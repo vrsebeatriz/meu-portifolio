@@ -121,7 +121,7 @@ export default function ProjectSymbol({ slug, stack, label }: { slug: string; st
         }
       }
       field.setShape(bytes);
-      field.heat.update(0.93);
+      field.heat.update(0.9);
       field.render();
     };
 
@@ -142,7 +142,7 @@ export default function ProjectSymbol({ slug, stack, label }: { slug: string; st
       const from = last ?? pt;
       const steps = Math.max(1, Math.ceil(Math.hypot(pt.x - from.x, pt.y - from.y)));
       for (let s = 1; s <= steps; s++) {
-        field.heat.add(from.x + ((pt.x - from.x) * s) / steps, from.y + ((pt.y - from.y) * s) / steps, 3, 0.4);
+        field.heat.add(from.x + ((pt.x - from.x) * s) / steps, from.y + ((pt.y - from.y) * s) / steps, 2, 0.4);
       }
       last = pt;
     };

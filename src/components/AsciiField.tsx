@@ -65,12 +65,14 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
     const lightGoal: [number, number, number] = [0, 1, 1];
     let lastT = performance.now();
 
+    let torusCenter: [number, number] = center;
     const drawTorus = () => {
       if (!torus) return;
       const { cols, rows } = field.heat;
       // Em telas estreitas (retrato), centraliza e limita o tamanho pela largura.
       const narrow = cols * 1.0 < rows * field.cellAspect * 1.1;
       const c: [number, number] = narrow ? [0.5, 0.5] : center;
+      torusCenter = c;
       const fit = (0.46 * cols) / (rows * field.cellAspect);
       field.setShape(torus.render(cols, rows, field.cellAspect, A, B, light, c, Math.min(size, fit)));
     };
@@ -90,7 +92,7 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
         for (let i = 0; i < 3; i++) light[i] += (lightGoal[i] - light[i]) * Math.min(1, dt * 4);
         drawTorus();
       }
-      field.heat.update(0.93);
+      field.heat.update(0.9);
       field.render();
     };
     const loop = () => {
@@ -118,13 +120,13 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
       const from = last ?? p;
       const steps = Math.max(1, Math.ceil(Math.hypot(p.x - from.x, p.y - from.y)));
       for (let s = 1; s <= steps; s++) {
-        field.heat.add(from.x + ((p.x - from.x) * s) / steps, from.y + ((p.y - from.y) * s) / steps, 3.2, 0.4);
+        field.heat.add(from.x + ((p.x - from.x) * s) / steps, from.y + ((p.y - from.y) * s) / steps, 2, 0.4);
       }
       last = p;
       // A luz vem de onde o cursor está, em relação ao centro do toro.
       const { cols, rows } = field.heat;
-      lightGoal[0] = ((p.x - cols * center[0]) / cols) * 3;
-      lightGoal[1] = ((rows * center[1] - p.y) / rows) * 3;
+      lightGoal[0] = ((p.x - cols * torusCenter[0]) / cols) * 3;
+      lightGoal[1] = ((rows * torusCenter[1] - p.y) / rows) * 3;
       lightGoal[2] = 1;
     };
     const onLeave = () => {

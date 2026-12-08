@@ -90,6 +90,8 @@ void main () {
     v = texture2D(uShape, cuv).r;
     idx = v > 0.001 ? 1.0 + floor(v * (uRamp - 1.5)) : 0.0;
     a = uAlpha * (0.45 + 0.55 * v);
+    // Some perto do topo (menu) e da base (legendas), como no modo de ruído.
+    a *= smoothstep(0.0, 0.16, cuv.y) * smoothstep(0.0, 0.14, 1.0 - cuv.y);
   } else {
     // Ruído com distorção de domínio: formas orgânicas que andam devagar.
     vec2 p = cuv * vec2(uRes.x / uRes.y, 1.0) * 2.4;
