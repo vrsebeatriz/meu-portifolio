@@ -12,6 +12,8 @@ export type Project = {
   image: string;
   link?: string;
   github?: string;
+  // Documento para leitura (PDF em /public).
+  paper?: string;
   role: Record<Lang, string>;
   // Frase curta; o trecho entre ** ** aparece em negrito.
   summary: Record<Lang, string>;
@@ -46,6 +48,7 @@ export const projects: Project[] = [
     categories: ["ai-security"],
     image: "/images/cypherguard.jpg",
     github: "https://github.com/vrsebeatriz/CypherGuard-IA",
+    paper: "/cypherguard-tcc.pdf",
     role: { pt: "Projeto autoral · open source", en: "Personal project · open source" },
     summary: {
       pt: "Análise estática de segurança para JavaScript/Node.js: combina regras do Semgrep, taint tracking em AST, cálculo de entropia e auditoria de dependências (OSV.dev), com saída em SARIF 2.1.0. **Um LLM local faz a triagem dos achados e propõe correções, sem enviar código a terceiros.**",
@@ -186,6 +189,7 @@ export const dict = {
       live: "No ar",
       site: "Ver projeto",
       code: "Ver código",
+      paper: "Ler o TCC (PDF)",
     },
     marquee: ["Full stack", "Segurança de aplicações", "IA", "React", "TypeScript", "Pesquisa"],
     about: {
@@ -250,6 +254,7 @@ export const dict = {
       live: "Live",
       site: "View project",
       code: "View code",
+      paper: "Read the thesis (PDF, PT)",
     },
     marquee: ["Full stack", "Application security", "AI", "React", "TypeScript", "Research"],
     about: {

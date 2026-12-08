@@ -22,7 +22,7 @@ function Links({ p }: { p: Project }) {
   const { t } = usePrefs();
   const href = p.link ?? p.github!;
   return (
-    <div className="mt-8 flex gap-8">
+    <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
       <a
         href={href}
         target="_blank"
@@ -40,6 +40,16 @@ function Links({ p }: { p: Project }) {
           className="label link-line"
         >
           {t.work.code} <ArrowRight className="h-3.5 w-3.5" />
+        </a>
+      )}
+      {p.paper && (
+        <a
+          href={p.paper}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label link-line"
+        >
+          {t.work.paper} <ArrowRight className="h-3.5 w-3.5" />
         </a>
       )}
     </div>
