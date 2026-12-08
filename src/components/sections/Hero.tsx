@@ -41,23 +41,26 @@ export default function Hero() {
     <section ref={sectionRef} id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
       <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} below={below} />
 
-      {/* Celular: título grande no alto, uma palavra por linha; o toro
-          ocupa a metade de baixo (ver AsciiField). */}
-      <h1 ref={mobileTitleRef} className="display relative z-10 flex flex-col px-5 pt-28 text-[13.2vw] md:hidden">
-        <span className="rise block" style={{ animationDelay: "0.1s" }}>
-          <Scramble text={first} delay={150} duration={1100} />
-        </span>
-        {second.split(" ").map((word, i, all) => (
-          <span
-            key={word + i}
-            className={`rise block ${i === all.length - 1 ? "self-end" : "pl-[18%]"}`}
-            style={{ animationDelay: `${0.2 + i * 0.1}s` }}
-          >
-            <Scramble text={word} delay={300 + i * 120} duration={1000} />
+      {/* Celular: título e toro formam um bloco centralizado entre o
+          cabeçalho e o rodapé. O toro (no canvas) começa onde o título
+          termina; a caixa vazia reserva a altura dele (~83% da largura). */}
+      <div className="flex flex-1 flex-col justify-center pt-24 md:hidden">
+        <h1 ref={mobileTitleRef} className="display relative z-10 flex flex-col px-5 text-[13.2vw]">
+          <span className="rise block" style={{ animationDelay: "0.1s" }}>
+            <Scramble text={first} delay={150} duration={1100} />
           </span>
-        ))}
-      </h1>
-      <div className="flex-1 md:hidden" aria-hidden="true" />
+          {second.split(" ").map((word, i, all) => (
+            <span
+              key={word + i}
+              className={`rise block ${i === all.length - 1 ? "self-end" : "pl-[18%]"}`}
+              style={{ animationDelay: `${0.2 + i * 0.1}s` }}
+            >
+              <Scramble text={word} delay={300 + i * 120} duration={1000} />
+            </span>
+          ))}
+        </h1>
+        <div className="h-[84vw] shrink-0" aria-hidden="true" />
+      </div>
 
       <h1 className="display relative z-10 hidden flex-1 flex-col justify-center px-14 pt-16 text-[clamp(2.4rem,11.5vw,13rem)] md:flex">
         <span className="rise block" style={{ animationDelay: "0.1s" }}>
