@@ -77,3 +77,71 @@ body {
 .rise {
   animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* Cursor de terminal (só com mouse; ver Cursor.tsx). */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+.cursor-block {
+  position: absolute;
+  left: -5px;
+  top: -9px;
+  width: 10px;
+  height: 18px;
+  background: #fff;
+  transition: transform 0.18s cubic-bezier(0.3, 0.6, 0.2, 1), opacity 0.15s;
+}
+.cursor[data-idle="true"][data-mode="block"] .cursor-block {
+  animation: cursor-blink 1s step-end infinite;
+}
+.cursor[data-down="true"] .cursor-block {
+  transform: scale(0.7);
+}
+.cursor-bracket {
+  position: absolute;
+  top: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+  font-size: 26px;
+  line-height: 1;
+  opacity: 0;
+  transform: translate(-50%, -55%);
+  transition: transform 0.22s cubic-bezier(0.3, 0.6, 0.2, 1), opacity 0.15s;
+}
+.cursor[data-mode="link"] .cursor-block {
+  transform: scale(0.35);
+}
+.cursor[data-mode="link"] .cursor-bracket {
+  opacity: 1;
+}
+.cursor[data-mode="link"] .cursor-bracket-l {
+  transform: translate(calc(-50% - 16px), -55%);
+}
+.cursor[data-mode="link"] .cursor-bracket-r {
+  transform: translate(calc(-50% + 16px), -55%);
+}
+.cursor[data-mode="link"][data-down="true"] .cursor-bracket-l {
+  transform: translate(calc(-50% - 10px), -55%);
+}
+.cursor[data-mode="link"][data-down="true"] .cursor-bracket-r {
+  transform: translate(calc(-50% + 10px), -55%);
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
