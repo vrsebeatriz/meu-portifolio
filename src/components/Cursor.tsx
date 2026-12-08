@@ -5,6 +5,9 @@ import { usePrefs } from "./Preferences";
 
 const INTERACTIVE = "a, button, [role='button'], label, summary, select";
 const PAD = 8; // folga entre o texto e os colchetes, em px
+// Botões em pílula já se destacam sozinhos (preenchem no hover) e ficam lado
+// a lado: neles os colchetes cobririam o vizinho, então só fica o marcador.
+const NO_FRAME = ".pill, [data-cursor='plain']";
 
 /**
  * Cursor no estilo terminal: um bloco do tamanho de uma célula de texto que
@@ -54,11 +57,13 @@ export default function Cursor() {
 
     const setTarget = (next: Element | null) => {
       if (next === target) return;
-      const fromNothing = !target;
+      // "Do nada" também quando o alvo anterior não tinha colchetes.
+      const fromNothing = !target || target.matches(NO_FRAME);
       target = next;
+      const framed = !!next && !next.matches(NO_FRAME);
       el.dataset.mode = next ? "link" : "block";
-      frame.dataset.active = next ? "true" : "false";
-      if (fromNothing && next) {
+      frame.dataset.active = framed ? "true" : "false";
+      if (fromNothing && framed) {
         // Primeiro link: aparece já no lugar, sem deslizar de onde estava.
         frame.style.transition = "opacity 0.15s";
         wrap();
