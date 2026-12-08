@@ -1,0 +1,45 @@
+"use client";
+
+import { ArrowDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import AsciiField from "../AsciiField";
+import Scramble from "../Scramble";
+import { usePrefs } from "../Preferences";
+
+export default function Hero() {
+  const { t } = usePrefs();
+  const [touch, setTouch] = useState(false);
+
+  useEffect(() => {
+    setTouch(window.matchMedia("(hover: none)").matches);
+  }, []);
+
+  const [first, second] = t.hero.lines;
+
+  return (
+    <section id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
+      <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} />
+
+      <h1 className="display relative z-10 flex flex-1 flex-col justify-center px-5 pt-16 text-[clamp(3.2rem,12.5vw,13rem)] md:px-14">
+        <span className="rise block" style={{ animationDelay: "0.1s" }}>
+          <Scramble text={first} delay={150} duration={1100} />
+        </span>
+        <span className="rise block self-end text-right" style={{ animationDelay: "0.25s" }}>
+          <Scramble text={second} delay={350} duration={1100} />
+        </span>
+      </h1>
+
+      <div className="relative z-10 grid grid-cols-[1fr_auto] items-end gap-6 px-5 pb-8 md:px-14 md:pb-12 lg:grid-cols-3">
+        <p className="label leading-relaxed">
+          {t.hero.meta[0]}
+          <br />
+          {t.hero.meta[1]}
+        </p>
+        <p className="hidden text-center text-sm lg:block">{touch ? t.hero.hintTouch : t.hero.hint}</p>
+        <a href="#work" className="label inline-flex items-center gap-2 justify-self-end hover:opacity-60 transition-opacity">
+          {t.hero.scroll} <ArrowDown className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </section>
+  );
+}
