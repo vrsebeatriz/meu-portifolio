@@ -113,7 +113,7 @@ export default function Navbar() {
                 >
                   <a href={i.href} onClick={() => setOpen(false)} className="group flex items-start gap-4">
                     <span className="label pt-3 opacity-50">{i.n}</span>
-                    <span className="display text-[17vw] transition-opacity group-hover:opacity-50 md:text-[9vw]">{i.label}</span>
+                    <span className="display text-[13vw] transition-opacity group-hover:opacity-50 md:text-[9vw]">{i.label}</span>
                   </a>
                 </m.li>
               ))}

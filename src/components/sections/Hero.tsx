@@ -20,7 +20,7 @@ export default function Hero() {
     <section id="top" className="relative flex h-[100svh] min-h-[560px] flex-col overflow-hidden">
       <AsciiField shape="torus" center={[0.72, 0.52]} size={0.34} alpha={0.5} />
 
-      <h1 className="display relative z-10 flex flex-1 flex-col justify-center px-5 pt-16 text-[clamp(3.2rem,12.5vw,13rem)] md:px-14">
+      <h1 className="display relative z-10 flex flex-1 flex-col justify-center px-5 pt-16 text-[clamp(2.4rem,11.5vw,13rem)] md:px-14">
         <span className="rise block" style={{ animationDelay: "0.1s" }}>
           <Scramble text={first} delay={150} duration={1100} />
         </span>

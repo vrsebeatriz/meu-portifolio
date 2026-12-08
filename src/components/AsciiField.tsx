@@ -71,10 +71,12 @@ export default function AsciiField({ cell = [10, 17], alpha = 0.42, shape = "noi
       const { cols, rows } = field.heat;
       // Em telas estreitas (retrato), centraliza e limita o tamanho pela largura.
       const narrow = cols * 1.0 < rows * field.cellAspect * 1.1;
-      const c: [number, number] = narrow ? [0.5, 0.5] : center;
+      // Em tela estreita o toro sobe para o vão acima do título e fica menor,
+      // para não ficar atrás das letras.
+      const c: [number, number] = narrow ? [0.5, 0.29] : center;
       torusCenter = c;
       const fit = (0.46 * cols) / (rows * field.cellAspect);
-      field.setShape(torus.render(cols, rows, field.cellAspect, A, B, light, c, Math.min(size, fit)));
+      field.setShape(torus.render(cols, rows, field.cellAspect, A, B, light, c, Math.min(size, narrow ? fit * 0.46 : fit)));
     };
 
     let raf = 0;
